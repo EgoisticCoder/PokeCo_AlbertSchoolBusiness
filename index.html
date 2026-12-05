@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>POKECO MILANO — Fresh Milan Poke. Zero App Markup.</title>
 
-  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            obsidian: '#090A0C',
-            charcoal: '#121419',
-            alabaster: '#F5F2EB',
-            stoneMuted: '#9CA3AF',
-            champagne: '#D6B26E',
+            obsidian: 'var(--bg-main)',
+            charcoal: 'var(--bg-card)',
+            alabaster: 'var(--text-main)',
+            stoneMuted: 'var(--text-muted)',
+            champagne: 'var(--accent-gold)',
             salmon: '#E86A4A',
-            sage: '#469C76',
+            sage: '#1D7A5F',
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -35,128 +33,63 @@
     };
   </script>
 
-  <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-
   <style>
-    :root {
-      --bg-obsidian: #090A0C;
-      --bg-charcoal: #121419;
-      --text-alabaster: #F5F2EB;
+    :root, [data-theme="dark"] {
+      --bg-main: #090A0C;
+      --bg-card: #121419;
+      --bg-glass: rgba(18, 20, 25, 0.78);
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --text-main: #F5F2EB;
       --text-muted: #9CA3AF;
-      --gold: #D6B26E;
-      --coral: #E86A4A;
-      --sage: #469C76;
+      --accent-gold: #D6B26E;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --bg-subtle: rgba(27, 36, 40, 0.04);
+      --border-soft: rgba(27, 36, 40, 0.12);
+      --text-main: #1B2428;
+      --text-muted: #52606D;
+      --accent-gold: #A87C2D;
+      --shadow-glass: 0 14px 36px rgba(27, 36, 40, 0.08);
     }
 
     html {
-      background-color: var(--bg-obsidian);
-      color: var(--text-alabaster);
+      background-color: var(--bg-main);
+      color: var(--text-main);
       scroll-behavior: smooth;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-obsidian);
-      color: var(--text-alabaster);
+      background-color: var(--bg-main);
+      color: var(--text-main);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Film Grain Overlay */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Ambient Radial Glows */
-    .ambient-glow {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      border-radius: 9999px;
-      filter: blur(120px);
-      opacity: 0.16;
-    }
-
-    /* Liquid Glass Surface */
     .liquid-glass {
-      background: rgba(18, 20, 25, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-glass);
     }
 
-    .liquid-pill {
-      background: rgba(18, 20, 25, 0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    .surface-subtle {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
     }
 
-    /* Custom Magnetic Cursor */
-    .cursor-dot,
-    .cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      display: none;
+    .border-theme {
+      border-color: var(--border-soft);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .cursor-dot,
-      .cursor-ring {
-        display: flex;
-      }
-    }
-
-    .cursor-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .cursor-ring {
-      width: 38px;
-      height: 38px;
-      border-radius: 9999px;
-      border: 1px solid rgba(214, 178, 110, 0.55);
-      background: rgba(18, 20, 25, 0.25);
-      backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--text-alabaster);
-      transition: width 0.22s ease, height 0.22s ease, background 0.22s ease, border-color 0.22s ease;
-    }
-
-    .cursor-ring.expanded {
-      width: 76px;
-      height: 76px;
-      background: rgba(232, 106, 74, 0.9);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-    }
-
-    /* Infinite Marquee */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -164,124 +97,102 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 32s linear infinite;
+      animation: marqueeScroll 30s linear infinite;
     }
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
+    .marquee-track:hover { animation-play-state: paused; }
 
-    /* Dish Card Hover Lift & Ingredient Reveal */
     .dish-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      transition: transform 0.3s ease, border-color 0.25s ease;
     }
     .dish-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(214, 178, 110, 0.4);
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
     }
     .dish-card .dish-img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s ease;
     }
     .dish-card:hover .dish-img {
-      transform: scale(1.06);
-    }
-    .dish-card .ingredient-drawer {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.3s ease;
-    }
-    .dish-card:hover .ingredient-drawer {
-      max-height: 72px;
-      opacity: 1;
+      transform: scale(1.05);
     }
 
-    /* Stamp Animation */
     .stamp-slot {
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.25s ease;
+      border-color: var(--border-soft);
     }
     .stamp-slot.filled {
       background: linear-gradient(135deg, #D6B26E, #B58E46);
       color: #090A0C;
-      border-color: #F5F2EB;
+      border-color: #D6B26E;
       transform: scale(1.04);
-      box-shadow: 0 0 18px rgba(214, 178, 110, 0.35);
     }
     .stamp-slot.free-unlocked {
-      background: linear-gradient(135deg, #469C76, #2F7D5B);
+      background: linear-gradient(135deg, #1D7A5F, #145A45);
       color: #ffffff;
-      border-color: #A7F3D0;
-      box-shadow: 0 0 24px rgba(70, 156, 118, 0.55);
+      border-color: #1D7A5F;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #090A0C; }
-    ::-webkit-scrollbar-thumb { background: #262A34; border-radius: 999px; }
   </style>
 </head>
-<body class="selection:bg-salmon/30 selection:text-alabaster">
+<body class="selection:bg-salmon/25">
 
-  <!-- Film Grain & Ambient Glows -->
-  <div class="film-grain" aria-hidden="true"></div>
-  <div class="ambient-glow w-[480px] h-[480px] bg-salmon -top-40 -left-32" aria-hidden="true"></div>
-  <div class="ambient-glow w-[420px] h-[420px] bg-champagne top-1/3 -right-32" aria-hidden="true"></div>
-  <div class="ambient-glow w-[380px] h-[380px] bg-sage bottom-0 left-1/4" aria-hidden="true"></div>
-
-  <!-- Custom Magnetic Cursor -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
-
-  <!-- Floating Liquid Glass Navbar -->
-  <header class="fixed top-4 left-0 right-0 z-50 px-4">
-    <nav class="max-w-6xl mx-auto liquid-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 group" data-cursor="MILANO">
-        <span class="w-2.5 h-2.5 rounded-full bg-salmon group-hover:scale-125 transition-transform"></span>
-        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-alabaster">
+  <!-- Floating Responsive Navbar -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-4">
+    <nav class="max-w-6xl mx-auto liquid-glass rounded-full px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-salmon"></span>
+        <span class="font-serif text-lg sm:text-2xl font-semibold tracking-wide text-alabaster">
           POKE<span class="text-champagne italic">CO</span>
-          <span class="hidden md:inline font-mono text-[10px] tracking-[0.22em] text-stoneMuted ml-1.5 uppercase">Milano</span>
+          <span class="hidden md:inline font-mono text-[10px] tracking-[0.2em] text-stoneMuted ml-1 uppercase">Milano</span>
         </span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wide text-stoneMuted">
-        <a href="#neighborhoods" class="hover:text-alabaster transition-colors" data-cursor="EXPLORE">6 Stores</a>
-        <a href="#menu" class="hover:text-alabaster transition-colors" data-cursor="ORDER">Direct Menu</a>
-        <a href="#studio" class="hover:text-alabaster transition-colors" data-cursor="CRAFT">Build Bowl</a>
-        <a href="#club" class="hover:text-alabaster transition-colors" data-cursor="LOYALTY">9th Free</a>
+      <div class="hidden lg:flex items-center gap-6 text-xs font-medium text-stoneMuted">
+        <a href="#neighborhoods" class="hover:text-alabaster transition-colors">6 Stores</a>
+        <a href="#menu" class="hover:text-alabaster transition-colors">Direct Menu</a>
+        <a href="#studio" class="hover:text-alabaster transition-colors">Build Bowl</a>
+        <a href="#club" class="hover:text-alabaster transition-colors">9th Free</a>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Jury Strategy View Pill -->
-        <button id="openJuryBtn" type="button" data-cursor="JURY"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold tracking-wide border border-champagne/40 bg-champagne/10 text-champagne hover:bg-champagne hover:text-obsidian transition-all">
-          <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
-          <span>Jury Strategy View</span>
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Light / Dark Mode Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Mode"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold surface-subtle text-alabaster hover:border-champagne transition-all">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">Light</span>
+        </button>
+
+        <!-- Jury Strategy View -->
+        <button id="openJuryBtn" type="button"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold border border-champagne/50 bg-champagne/10 text-champagne hover:bg-champagne hover:text-white transition-all">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+          <span class="hidden sm:inline">Jury View</span>
+          <span class="sm:hidden">Jury</span>
         </button>
 
         <!-- Cart Button -->
-        <button id="openCartBtn" type="button" data-cursor="BAG"
-          class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-alabaster text-obsidian hover:bg-salmon hover:text-white transition-all text-xs font-bold">
+        <button id="openCartBtn" type="button"
+          class="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-salmon text-white hover:opacity-90 transition-all text-xs font-bold">
           <span>Bag</span>
-          <span id="navCartCount" class="font-mono bg-obsidian/15 px-1.5 py-0.5 rounded-full text-[11px]">0</span>
+          <span id="navCartCount" class="font-mono bg-black/20 px-1.5 py-0.5 rounded-full text-[11px]">0</span>
           <span id="navCartTotal" class="hidden sm:inline font-mono text-[11px]">€0.00</span>
         </button>
       </div>
     </nav>
   </header>
 
-  <!-- Main Content -->
-  <main id="top" class="relative z-10 pt-24 sm:pt-28">
+  <main id="top" class="pt-20 sm:pt-28">
 
     <!-- 1. HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 lg:pb-20">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6 hero-reveal">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-[11px] font-mono uppercase tracking-[0.18em] text-champagne">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 lg:pb-16">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full surface-subtle text-[11px] font-mono uppercase tracking-[0.16em] text-champagne">
             <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-            Direct Click &amp; Collect • 6 Milan Neighborhoods
+            Direct Click &amp; Collect • 6 Milan Stores
           </div>
 
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tight text-alabaster">
+          <h1 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.02] tracking-tight text-alabaster">
             Fresh Milan Poke.<br />
             <span class="italic text-champagne">Zero App Markup.</span>
           </h1>
@@ -291,25 +202,22 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#menu" data-cursor="ORDER"
-              class="px-6 py-3.5 rounded-full bg-salmon hover:bg-salmon/90 text-white font-semibold text-sm transition-all shadow-lg shadow-salmon/25">
+            <a href="#menu" class="px-6 py-3 rounded-full bg-salmon hover:opacity-90 text-white font-semibold text-sm transition-all">
               Order Direct — Save €2+
             </a>
-            <a href="#studio" data-cursor="CRAFT"
-              class="px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-champagne/60 text-alabaster font-semibold text-sm transition-all">
+            <a href="#studio" class="px-6 py-3 rounded-full surface-subtle hover:border-champagne text-alabaster font-semibold text-sm transition-all">
               Build Your Bowl
             </a>
           </div>
 
-          <!-- Compact Trust Strip -->
-          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 max-w-lg">
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-theme max-w-lg">
             <div>
               <p class="font-mono text-lg sm:text-xl font-bold text-alabaster">€12.90</p>
               <p class="text-[11px] text-stoneMuted">Direct Counter Price</p>
             </div>
             <div>
               <p class="font-mono text-lg sm:text-xl font-bold text-champagne">€10</p>
-              <p class="text-[11px] text-stoneMuted">Buoni Pasto &amp; Satispay</p>
+              <p class="text-[11px] text-stoneMuted">2026 Buoni Pasto</p>
             </div>
             <div>
               <p class="font-mono text-lg sm:text-xl font-bold text-sage">9th Free</p>
@@ -318,39 +226,31 @@
           </div>
         </div>
 
-        <!-- Right Visual + Glassmorphic Live Price Comparison -->
-        <div class="lg:col-span-6 hero-reveal">
-          <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-charcoal shadow-2xl">
-            <div class="aspect-[4/3] w-full relative overflow-hidden bg-gradient-to-br from-[#1d222b] via-[#121419] to-[#261915]">
-              <img
-                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85"
-                alt="PokeCo Milano Signature Salmon & Avocado Bowl"
-                class="w-full h-full object-cover opacity-90"
-                onerror="this.style.display='none';"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-              <div class="absolute top-4 left-4 px-3 py-1 rounded-full liquid-pill text-[11px] font-mono text-alabaster">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-theme bg-charcoal shadow-xl">
+            <div class="aspect-[4/3] w-full relative overflow-hidden bg-gradient-to-br from-[#1d222b] to-[#261915]">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85"
+                alt="PokeCo Milano Signature Salmon Bowl" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full liquid-glass text-[10px] font-mono text-alabaster">
                 READY IN 6–8 MINS • MILANO
               </div>
             </div>
 
-            <!-- Live Price Comparison Card -->
-            <div class="p-5 sm:p-6 liquid-glass -mt-14 mx-4 mb-4 rounded-2xl relative z-10">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-champagne">Direct Arbitrage</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-sage/20 text-sage font-mono text-[11px] font-bold">SAVE €2.00+ / BOWL</span>
+            <div class="p-4 sm:p-5 liquid-glass -mt-10 mx-3 sm:mx-4 mb-3 sm:mb-4 rounded-2xl relative z-10">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-champagne">Direct Arbitrage</span>
+                <span class="px-2 py-0.5 rounded-full bg-sage/15 text-sage font-mono text-[10px] font-bold">SAVE €2.00+ / BOWL</span>
               </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div class="p-3.5 rounded-xl bg-sage/15 border border-sage/40">
-                  <p class="text-[11px] text-sage font-semibold uppercase tracking-wider">PokeCo Direct</p>
-                  <p class="font-mono text-2xl font-bold text-alabaster mt-0.5">€12.90</p>
-                  <p class="text-[11px] text-stoneMuted mt-0.5">€0 service fee • +1 Stamp</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-sage/10 border border-sage/35">
+                  <p class="text-[10px] text-sage font-bold uppercase">PokeCo Direct</p>
+                  <p class="font-mono text-xl sm:text-2xl font-bold text-alabaster">€12.90</p>
+                  <p class="text-[10px] text-stoneMuted">€0 app fee • +1 Stamp</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                  <p class="text-[11px] text-stoneMuted font-semibold uppercase tracking-wider">Delivery Apps</p>
-                  <p class="font-mono text-2xl font-bold text-stoneMuted line-through mt-0.5">€14.90</p>
-                  <p class="text-[11px] text-salmon mt-0.5">+15% app &amp; rider fees</p>
+                <div class="p-3 rounded-xl surface-subtle">
+                  <p class="text-[10px] text-stoneMuted font-bold uppercase">Delivery Apps</p>
+                  <p class="font-mono text-xl sm:text-2xl font-bold text-stoneMuted line-through">€14.90</p>
+                  <p class="text-[10px] text-salmon">+15% app &amp; rider fees</p>
                 </div>
               </div>
             </div>
@@ -359,128 +259,117 @@
       </div>
     </section>
 
-    <!-- INFINITE MARQUEE TICKER -->
-    <div class="border-y border-white/10 bg-charcoal/80 py-3.5 overflow-hidden">
-      <div class="marquee-track font-mono text-xs tracking-[0.2em] text-champagne/90 uppercase">
+    <!-- MARQUEE -->
+    <div class="border-y border-theme bg-charcoal py-3 overflow-hidden">
+      <div class="marquee-track font-mono text-[11px] tracking-[0.18em] text-champagne uppercase">
         <span class="mx-6">MILANO • DIRECT CLICK &amp; COLLECT €12.90 • SAVE €2+ VS APPS • €10 BUONI PASTO &amp; SATISPAY ACCEPTED • 9TH BOWL FREE • ZERO QUEUE</span>
         <span class="mx-6">MILANO • DIRECT CLICK &amp; COLLECT €12.90 • SAVE €2+ VS APPS • €10 BUONI PASTO &amp; SATISPAY ACCEPTED • 9TH BOWL FREE • ZERO QUEUE</span>
       </div>
     </div>
 
-    <!-- 2. INTERACTIVE MILAN NEIGHBORHOOD SWITCHER -->
-    <section id="neighborhoods" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <!-- 2. NEIGHBORHOOD SWITCHER -->
+    <section id="neighborhoods" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-champagne mb-2">01 / Select Your Neighborhood</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-alabaster">Six Milanese Kitchens. <span class="italic text-stoneMuted">One Direct Price.</span></h2>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-champagne mb-1.5">01 / Select Neighborhood</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster">Six Milan Kitchens. <span class="italic text-stoneMuted">One Direct Price.</span></h2>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-champagne/35 bg-champagne/10 text-xs font-mono text-champagne self-start">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-champagne/40 bg-champagne/10 text-[11px] font-mono text-champagne self-start">
           <span class="w-2 h-2 rounded-full bg-champagne"></span>
-          Coming April: Store #7 Brera / Centrale
+          Opening April: Store #7 Brera / Centrale
         </div>
       </div>
 
-      <!-- Store Pill Switcher -->
-      <div id="storePills" class="flex flex-wrap gap-2.5 mb-6"></div>
+      <div id="storePills" class="flex flex-wrap gap-2 mb-5"></div>
 
-      <!-- Dynamic Store Banner -->
-      <div id="storeBanner" class="liquid-glass rounded-3xl p-6 sm:p-8 grid md:grid-cols-12 gap-6 items-center">
-        <div class="md:col-span-7 space-y-2">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span id="storeSegmentBadge" class="px-2.5 py-1 rounded-full bg-salmon/20 text-salmon font-mono text-[11px] font-semibold uppercase"></span>
-            <span id="storePickupBadge" class="px-2.5 py-1 rounded-full bg-sage/20 text-sage font-mono text-[11px] font-semibold"></span>
+      <div class="liquid-glass rounded-3xl p-5 sm:p-7 grid md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-7 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="storeSegmentBadge" class="px-2.5 py-0.5 rounded-full bg-salmon/15 text-salmon font-mono text-[10px] font-bold uppercase"></span>
+            <span id="storePickupBadge" class="px-2.5 py-0.5 rounded-full bg-sage/15 text-sage font-mono text-[10px] font-bold"></span>
           </div>
-          <h3 id="storeTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-alabaster"></h3>
-          <p id="storeVibe" class="text-sm text-stoneMuted"></p>
+          <h3 id="storeTitle" class="font-serif text-3xl font-semibold text-alabaster"></h3>
+          <p id="storeVibe" class="text-xs sm:text-sm text-stoneMuted"></p>
         </div>
-
-        <div class="md:col-span-5 p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-champagne/25">
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne mb-1.5">Active Neighborhood Offer</p>
-          <p id="storeOfferTitle" class="font-semibold text-alabaster text-base"></p>
+        <div class="md:col-span-5 p-4 rounded-2xl surface-subtle">
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne mb-1">Active Neighborhood Offer</p>
+          <p id="storeOfferTitle" class="font-semibold text-alabaster text-sm sm:text-base"></p>
           <p id="storeOfferDesc" class="text-xs text-stoneMuted mt-1 leading-relaxed"></p>
         </div>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE SIGNATURE MENU -->
-    <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+    <!-- 3. SIGNATURE MENU -->
+    <section id="menu" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-champagne mb-2">02 / Direct Menu</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-alabaster">Italian-Hawaiian <span class="italic text-champagne">Signatures</span></h2>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-champagne mb-1.5">02 / Direct Menu</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster">Italian-Hawaiian <span class="italic text-champagne">Signatures</span></h2>
         </div>
-
-        <!-- Filter Tabs -->
         <div id="menuFilters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-alabaster text-obsidian transition-all">All</button>
-          <button type="button" data-filter="signature" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15 text-stoneMuted hover:text-alabaster transition-all">Signature Bowls</button>
-          <button type="button" data-filter="student" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15 text-stoneMuted hover:text-alabaster transition-all">Student Deals</button>
-          <button type="button" data-filter="aperipoke" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15 text-stoneMuted hover:text-alabaster transition-all">Aperi-Poke 6–9 PM</button>
-          <button type="button" data-filter="pranzo" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15 text-stoneMuted hover:text-alabaster transition-all">Pausa Pranzo</button>
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-salmon text-white">All</button>
+          <button type="button" data-filter="signature" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold surface-subtle text-stoneMuted hover:text-alabaster">Signatures</button>
+          <button type="button" data-filter="student" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold surface-subtle text-stoneMuted hover:text-alabaster">Student Deals</button>
+          <button type="button" data-filter="aperipoke" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold surface-subtle text-stoneMuted hover:text-alabaster">Aperi-Poke</button>
+          <button type="button" data-filter="pranzo" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold surface-subtle text-stoneMuted hover:text-alabaster">Pausa Pranzo</button>
         </div>
       </div>
 
-      <!-- Menu Cards Grid -->
-      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- 4. BUILD YOUR BOWL STUDIO -->
-    <section id="studio" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="liquid-glass rounded-3xl p-6 sm:p-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <section id="studio" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="liquid-glass rounded-3xl p-5 sm:p-9">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-champagne mb-2">03 / Atelier PokeCo</p>
-            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-alabaster">Build Your Own <span class="italic text-champagne">Bowl</span></h2>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-champagne mb-1">03 / Atelier PokeCo</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster">Build Your Own <span class="italic text-champagne">Bowl</span></h2>
           </div>
           <p class="text-xs font-mono text-stoneMuted">Base + Protein + Toppings + Italian Glaze</p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8 space-y-6">
-            <!-- Base -->
+        <div class="grid lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-8 space-y-5">
             <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-stoneMuted mb-2.5">1. Base (Included)</p>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-stoneMuted mb-2">1. Base (Included)</p>
               <div id="builderBase" class="flex flex-wrap gap-2"></div>
             </div>
-            <!-- Protein -->
             <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-stoneMuted mb-2.5">2. Protein</p>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-stoneMuted mb-2">2. Protein</p>
               <div id="builderProtein" class="flex flex-wrap gap-2"></div>
             </div>
-            <!-- Italian-Fusion Toppings -->
             <div>
-              <p class="text-xs font-mono uppercase tracking-wider text-stoneMuted mb-2.5">3. Italian-Fusion Toppings (Pick up to 3 free, +€1.50 extra)</p>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-stoneMuted mb-2">3. Toppings (Up to 3 free, +€1.50 extra)</p>
               <div id="builderToppings" class="flex flex-wrap gap-2"></div>
             </div>
-            <!-- Sauce & Drink -->
-            <div class="grid sm:grid-cols-2 gap-6">
+            <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <p class="text-xs font-mono uppercase tracking-wider text-stoneMuted mb-2.5">4. Sauce</p>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-stoneMuted mb-2">4. Sauce</p>
                 <div id="builderSauce" class="flex flex-wrap gap-2"></div>
               </div>
               <div>
-                <p class="text-xs font-mono uppercase tracking-wider text-stoneMuted mb-2.5">5. Drink Pairing</p>
+                <p class="text-[11px] font-mono uppercase tracking-wider text-stoneMuted mb-2">5. Drink Pairing</p>
                 <div id="builderDrink" class="flex flex-wrap gap-2"></div>
               </div>
             </div>
           </div>
 
-          <!-- Live Custom Bowl Summary -->
-          <div class="lg:col-span-4 p-6 rounded-2xl bg-obsidian/80 border border-white/10 space-y-4">
+          <div class="lg:col-span-4 p-5 rounded-2xl surface-subtle space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Your Custom Bowl</span>
-              <span class="font-mono text-xs text-sage">Direct Price</span>
+              <span class="font-mono text-xs text-sage font-semibold">Direct Price</span>
             </div>
-            <p id="customSummary" class="text-xs text-stoneMuted leading-relaxed min-h-[54px]"></p>
-            <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
+            <p id="customSummary" class="text-xs text-stoneMuted leading-relaxed min-h-[48px]"></p>
+            <div class="pt-3 border-t border-theme flex items-baseline justify-between">
               <span class="text-xs text-stoneMuted">Total</span>
               <div class="text-right">
                 <span id="customPrice" class="font-mono text-3xl font-bold text-alabaster">€12.90</span>
                 <span id="customAppPrice" class="block font-mono text-[11px] text-stoneMuted line-through">€14.90 on apps</span>
               </div>
             </div>
-            <button id="addCustomBowlBtn" type="button" data-cursor="ADD +"
-              class="w-full py-3.5 rounded-full bg-champagne hover:bg-champagne/90 text-obsidian font-bold text-sm transition-all">
+            <button id="addCustomBowlBtn" type="button"
+              class="w-full py-3 rounded-full bg-champagne hover:opacity-90 text-white font-bold text-sm transition-all">
               Add Custom Bowl to Bag
             </button>
           </div>
@@ -488,48 +377,45 @@
       </div>
     </section>
 
-    <!-- 5. CLUB POKECO — INTERACTIVE "BUY 8, GET 9TH FREE" DIGITAL LOYALTY CARD -->
-    <section id="club" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <!-- 5. CLUB POKECO LOYALTY -->
+    <section id="club" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-champagne">04 / Club PokeCo</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-alabaster leading-tight">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-champagne">04 / Club PokeCo</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster leading-tight">
             Buy 8 Bowls.<br /><span class="italic text-sage">Your 9th Is Free.</span>
           </h2>
           <p class="text-sm text-stoneMuted leading-relaxed">
-            Faster rewards than competitors' 10-bowl cards. Every direct pickup or counter order adds a digital stamp — zero app fees, instant Apple Wallet pass.
+            Faster rewards than competitors&#39; 10-bowl cards. Every direct pickup or counter order adds a digital stamp — zero app fees, instant digital pass.
           </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button id="simulateStampBtn" type="button" data-cursor="+1 STAMP"
-              class="px-5 py-3 rounded-full bg-alabaster text-obsidian hover:bg-champagne font-bold text-xs transition-all">
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button id="simulateStampBtn" type="button"
+              class="px-5 py-2.5 rounded-full bg-salmon text-white hover:opacity-90 font-bold text-xs transition-all">
               Simulate Visit (+1 Stamp)
             </button>
             <button id="resetStampBtn" type="button"
-              class="px-4 py-3 rounded-full border border-white/15 text-stoneMuted hover:text-alabaster text-xs font-medium transition-all">
+              class="px-4 py-2.5 rounded-full surface-subtle text-stoneMuted hover:text-alabaster text-xs font-medium">
               Reset Card
             </button>
           </div>
         </div>
 
-        <!-- Apple Wallet Style Liquid Glass Card -->
         <div class="lg:col-span-7">
-          <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#171B22] via-[#101318] to-[#1A1512] border border-champagne/30 shadow-2xl relative overflow-hidden">
-            <div class="flex items-center justify-between mb-6">
+          <div class="liquid-glass rounded-3xl p-5 sm:p-7 border-champagne/40">
+            <div class="flex items-center justify-between mb-5">
               <div>
                 <p class="font-serif text-2xl font-semibold text-alabaster">CLUB POKE<span class="text-champagne italic">CO</span></p>
-                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-stoneMuted">Milan Digital Pass • <span id="loyaltyStoreLabel">Navigli</span></p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-stoneMuted">Milan Digital Pass • <span id="loyaltyStoreLabel">Navigli</span></p>
               </div>
               <div class="text-right">
                 <p id="stampCounterText" class="font-mono text-2xl font-bold text-champagne">6 / 9</p>
-                <p class="font-mono text-[10px] text-stoneMuted uppercase">Stamps Earned</p>
+                <p class="font-mono text-[10px] text-stoneMuted uppercase">Stamps</p>
               </div>
             </div>
 
-            <!-- 9 Interactive Stamp Slots -->
-            <div id="stampGrid" class="grid grid-cols-3 sm:grid-cols-9 gap-2.5 mb-5"></div>
+            <div id="stampGrid" class="grid grid-cols-3 sm:grid-cols-9 gap-2 mb-4"></div>
 
-            <!-- Live Reward Banner -->
-            <div id="loyaltyBanner" class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-stoneMuted flex items-center justify-between gap-3">
+            <div id="loyaltyBanner" class="p-3 rounded-xl surface-subtle text-xs text-stoneMuted flex items-center justify-between gap-2">
               <span>2 more direct visits to unlock your <strong class="text-alabaster">€0 Free 9th Bowl</strong>.</span>
               <span class="font-mono text-champagne shrink-0">11% Value</span>
             </div>
@@ -540,64 +426,57 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-charcoal/60 py-10 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stoneMuted">
+  <footer class="border-t border-theme bg-charcoal py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stoneMuted">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-salmon"></span>
         <span class="font-serif text-lg text-alabaster">POKE<span class="text-champagne italic">CO</span> MILANO</span>
         <span class="hidden sm:inline">• 6 Milan Stores (Store #7 Opening April)</span>
       </div>
-      <div class="font-mono text-[11px]">
-        Albert School International Business Competition • Finals Showcase
-      </div>
+      <div class="font-mono text-[11px]">Albert School Finals • Interactive Direct Storefront</div>
     </div>
   </footer>
 
-  <!-- Floating Mobile/Desktop Savings Pill (visible when cart > 0) -->
-  <button id="floatingBagPill" type="button" data-cursor="CHECKOUT"
-    class="fixed bottom-5 right-5 z-40 hidden items-center gap-3 px-5 py-3.5 rounded-full liquid-pill border-sage/50 text-alabaster shadow-2xl hover:scale-105 transition-transform">
+  <!-- Floating Checkout Pill -->
+  <button id="floatingBagPill" type="button"
+    class="fixed bottom-4 right-4 z-40 hidden items-center gap-2.5 px-4 py-3 rounded-full liquid-glass border-sage/60 text-alabaster shadow-2xl">
     <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
     <span class="text-xs font-bold">Checkout (<span id="floatCount">0</span>)</span>
     <span id="floatSavings" class="font-mono text-xs text-sage font-bold">Save €0.00</span>
   </button>
 
-  <!-- 6. LIVE DEMO CHECKOUT DRAWER -->
-  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden justify-end">
-    <aside class="w-full max-w-md h-full bg-charcoal border-l border-white/10 flex flex-col justify-between p-6 overflow-y-auto">
+  <!-- DEMO CHECKOUT DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end">
+    <aside class="w-full max-w-md h-full bg-charcoal border-l border-theme flex flex-col justify-between p-5 sm:p-6 overflow-y-auto">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center justify-between pb-4 border-b border-theme">
           <div>
             <h3 class="font-serif text-2xl font-semibold text-alabaster">Direct Pickup Bag</h3>
             <p class="font-mono text-[11px] text-champagne">Store: <span id="cartStoreName">Navigli</span></p>
           </div>
-          <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full border border-white/15 text-stoneMuted hover:text-alabaster flex items-center justify-center text-lg">&times;</button>
+          <button id="closeCartBtn" type="button" class="w-8 h-8 rounded-full surface-subtle text-stoneMuted hover:text-alabaster flex items-center justify-center text-lg">&times;</button>
         </div>
 
-        <!-- Pickup Time Selector -->
-        <div class="py-4 border-b border-white/10">
+        <div class="py-4 border-b border-theme">
           <p class="font-mono text-[10px] uppercase tracking-widest text-stoneMuted mb-2">Pickup Time</p>
-          <div class="grid grid-cols-3 gap-2" id="pickupTimeBtns">
-            <button type="button" data-time="ASAP — 8 mins" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-alabaster text-obsidian">ASAP (8m)</button>
-            <button type="button" data-time="12:30 Lunch Rush" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold border border-white/15 text-stoneMuted">12:30 Lunch</button>
-            <button type="button" data-time="18:30 Aperitivo" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold border border-white/15 text-stoneMuted">18:30 Aperi</button>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-time="ASAP — 8 mins" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-salmon text-white">ASAP (8m)</button>
+            <button type="button" data-time="12:30 Lunch Rush" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold surface-subtle text-stoneMuted">12:30 Lunch</button>
+            <button type="button" data-time="18:30 Aperitivo" class="time-btn py-2 px-2 rounded-xl text-[11px] font-semibold surface-subtle text-stoneMuted">18:30 Aperi</button>
           </div>
         </div>
 
-        <!-- Cart Items -->
-        <div id="cartItemsList" class="py-4 space-y-3 min-h-[120px]"></div>
+        <div id="cartItemsList" class="py-4 space-y-2.5 min-h-[100px]"></div>
 
-        <!-- Interactive Milan Payment & Student Toggles -->
-        <div class="space-y-2.5 py-4 border-t border-white/10">
-          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer">
+        <div class="space-y-2.5 py-4 border-t border-theme">
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl surface-subtle cursor-pointer">
             <div>
               <p class="text-xs font-semibold text-alabaster">Apply €10 Digital Buoni Pasto</p>
-              <p class="text-[11px] text-stoneMuted">Satispay / Edenred — tax-free lunch voucher</p>
+              <p class="text-[11px] text-stoneMuted">Italy 2026 tax-free lunch voucher (Satispay/Edenred)</p>
             </div>
             <input id="toggleBuoni" type="checkbox" class="w-4 h-4 accent-[#D6B26E]" />
           </label>
-
-          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer">
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl surface-subtle cursor-pointer">
             <div>
               <p class="text-xs font-semibold text-alabaster">Student Card Verified (€9.90)</p>
               <p class="text-[11px] text-stoneMuted">Città Studi &amp; Bicocca regular bowl rate</p>
@@ -606,18 +485,15 @@
           </label>
         </div>
 
-        <!-- Live Savings vs Delivery Apps Banner -->
-        <div id="cartSavingsBanner" class="hidden p-3.5 rounded-xl bg-sage/15 border border-sage/40 text-xs text-sage font-semibold mb-4">
+        <div id="cartSavingsBanner" class="hidden p-3 rounded-xl bg-sage/15 border border-sage/40 text-xs text-sage font-semibold mb-3">
           <div class="flex items-center justify-between">
             <span>You Save vs Delivery Apps:</span>
             <span id="cartSavingsAmount" class="font-mono text-sm font-bold">€0.00</span>
           </div>
-          <p class="text-[10px] text-sage/80 mt-0.5 font-normal">Compared to €14.90 app pricing + 15% service &amp; delivery fees.</p>
         </div>
       </div>
 
-      <!-- Totals & Place Order -->
-      <div class="pt-4 border-t border-white/10 space-y-2.5">
+      <div class="pt-4 border-t border-theme space-y-2">
         <div class="flex justify-between text-xs text-stoneMuted">
           <span>Order Subtotal</span>
           <span id="cartSubtotal" class="font-mono">€0.00</span>
@@ -630,303 +506,131 @@
           <span>Out-of-Pocket Cash</span>
           <span id="cartFinalTotal" class="font-mono text-xl">€0.00</span>
         </div>
-
         <button id="placeOrderBtn" type="button"
-          class="w-full py-3.5 rounded-full bg-salmon hover:bg-salmon/90 text-white font-bold text-sm transition-all disabled:opacity-40" disabled>
+          class="w-full py-3 rounded-full bg-salmon hover:opacity-90 text-white font-bold text-sm transition-all disabled:opacity-40" disabled>
           Place Demo Pickup Order
         </button>
       </div>
     </aside>
   </div>
 
-  <!-- ORDER CONFIRMATION RECEIPT MODAL -->
-  <div id="receiptModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-md liquid-glass rounded-3xl p-7 text-center space-y-4 border-sage/40">
-      <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 border border-sage text-sage flex items-center justify-center text-2xl font-bold">✓</div>
-      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-sage">Order Confirmed • Zero App Commission</p>
+  <!-- RECEIPT MODAL -->
+  <div id="receiptModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-md liquid-glass rounded-3xl p-6 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-sage/20 border border-sage text-sage flex items-center justify-center text-xl font-bold">✓</div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sage">Order Confirmed • Zero App Commission</p>
       <h3 class="font-serif text-3xl font-semibold text-alabaster">Grazie! Pickup <span id="receiptCode" class="font-mono text-champagne">#MI-842</span></h3>
-      <p class="text-xs text-stoneMuted">
-        Store: <strong id="receiptStore" class="text-alabaster">Navigli</strong> • Window: <strong id="receiptTime" class="text-alabaster">ASAP — 8 mins</strong>
-      </p>
-      <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex items-center justify-between text-xs">
+      <p class="text-xs text-stoneMuted">Store: <strong id="receiptStore" class="text-alabaster">Navigli</strong> • Window: <strong id="receiptTime" class="text-alabaster">ASAP</strong></p>
+      <div class="p-3.5 rounded-2xl surface-subtle flex items-center justify-between text-xs">
         <span class="text-stoneMuted">Kitchen Countdown</span>
         <span id="receiptTimer" class="font-mono text-lg font-bold text-champagne">07:59</span>
       </div>
       <p class="text-xs text-sage font-semibold">+1 Stamp added to your Club PokeCo card!</p>
-      <button id="closeReceiptBtn" type="button" class="w-full py-3 rounded-full bg-alabaster text-obsidian font-bold text-xs">Done</button>
+      <button id="closeReceiptBtn" type="button" class="w-full py-2.5 rounded-full bg-salmon text-white font-bold text-xs">Done</button>
     </div>
   </div>
 
-  <!-- 7. JURY STRATEGY MODE MODAL -->
-  <div id="juryModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-3xl liquid-glass rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto border-champagne/40">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+  <!-- JURY STRATEGY VIEW MODAL -->
+  <div id="juryModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-3xl liquid-glass rounded-3xl p-5 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-theme">
         <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-champagne">Albert School Finals • Live Strategy Overlay</p>
-          <h3 class="font-serif text-3xl font-semibold text-alabaster mt-1">How This Website Powers the Year 3 Dual-Engine Plan</h3>
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">Albert School Finals • Live Strategy Overlay</p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-alabaster mt-1">How This Website Powers the Year 3 Dual-Engine Plan</h3>
         </div>
-        <button id="closeJuryBtn" type="button" class="w-9 h-9 rounded-full border border-white/15 text-stoneMuted hover:text-alabaster flex items-center justify-center text-lg">&times;</button>
+        <button id="closeJuryBtn" type="button" class="w-8 h-8 rounded-full surface-subtle text-stoneMuted hover:text-alabaster flex items-center justify-center text-lg">&times;</button>
       </div>
 
-      <!-- 4 Crisp Metrics -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 my-6">
-        <div class="p-4 rounded-2xl bg-obsidian/70 border border-salmon/30">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+        <div class="p-3.5 rounded-2xl surface-subtle">
           <p class="font-mono text-[10px] uppercase text-salmon">Current App Leak</p>
-          <p class="font-mono text-2xl font-bold text-alabaster mt-1">€488K/yr</p>
-          <p class="text-[11px] text-stoneMuted mt-1">67% of Y2 profit paid in 30% fees</p>
+          <p class="font-mono text-xl sm:text-2xl font-bold text-alabaster mt-1">€488K/yr</p>
+          <p class="text-[11px] text-stoneMuted mt-0.5">67% of Y2 profit</p>
         </div>
-        <div class="p-4 rounded-2xl bg-obsidian/70 border border-sage/30">
-          <p class="font-mono text-[10px] uppercase text-sage">Margin Gain / Order</p>
-          <p class="font-mono text-2xl font-bold text-alabaster mt-1">+€2.54</p>
-          <p class="text-[11px] text-stoneMuted mt-1">€9.60 direct CM vs €7.07 app CM</p>
+        <div class="p-3.5 rounded-2xl surface-subtle">
+          <p class="font-mono text-[10px] uppercase text-sage">Gain / Order</p>
+          <p class="font-mono text-xl sm:text-2xl font-bold text-alabaster mt-1">+€2.54</p>
+          <p class="text-[11px] text-stoneMuted mt-0.5">€9.60 vs €7.07 CM</p>
         </div>
-        <div class="p-4 rounded-2xl bg-obsidian/70 border border-champagne/30">
-          <p class="font-mono text-[10px] uppercase text-champagne">25% Migration Lift</p>
-          <p class="font-mono text-2xl font-bold text-alabaster mt-1">+€38K/yr</p>
-          <p class="text-[11px] text-stoneMuted mt-1">Navigli &amp; Isola (1.6-yr payback)</p>
+        <div class="p-3.5 rounded-2xl surface-subtle">
+          <p class="font-mono text-[10px] uppercase text-champagne">25% Shift Lift</p>
+          <p class="font-mono text-xl sm:text-2xl font-bold text-alabaster mt-1">+€38K/yr</p>
+          <p class="text-[11px] text-stoneMuted mt-0.5">1.6-yr payback</p>
         </div>
-        <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/15">
-          <p class="font-mono text-[10px] uppercase text-stoneMuted">Y3 Dual-Engine Target</p>
-          <p class="font-mono text-2xl font-bold text-alabaster mt-1">€812K</p>
-          <p class="text-[11px] text-stoneMuted mt-1">€874K in Y4 • €60K reserve intact</p>
-        </div>
-      </div>
-
-      <!-- Visual Bar Gauges -->
-      <div class="space-y-4 mb-6">
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-alabaster font-medium">Direct Pickup Contribution Margin (€9.60 net)</span>
-            <span class="font-mono text-sage font-bold">+35.9% higher margin</span>
-          </div>
-          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full bg-sage rounded-full" style="width: 96%;"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-stoneMuted">30% Delivery App Contribution Margin (€7.07 net)</span>
-            <span class="font-mono text-salmon font-bold">€2.54 lost per order</span>
-          </div>
-          <div class="h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full bg-salmon rounded-full" style="width: 71%;"></div>
-          </div>
+        <div class="p-3.5 rounded-2xl surface-subtle">
+          <p class="font-mono text-[10px] uppercase text-stoneMuted">Full Plan Y3→Y4</p>
+          <p class="font-mono text-xl sm:text-2xl font-bold text-alabaster mt-1">€863K</p>
+          <p class="text-[11px] text-stoneMuted mt-0.5">€942K Y4 • 0.91-yr PB</p>
         </div>
       </div>
 
-      <!-- €0-CapEx Italian Boosters -->
-      <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-        <p class="font-mono text-[10px] uppercase tracking-widest text-champagne mb-2">€0-CapEx Italian Boosters Live on This Site</p>
-        <div class="grid sm:grid-cols-3 gap-3 text-xs text-stoneMuted">
-          <div><strong class="text-alabaster">Satispay &amp; €10 Buoni Pasto:</strong> Captures Porta Nuova office lunches with €4.90 out-of-pocket spend.</div>
-          <div><strong class="text-alabaster">Aperi-Poke (6–9 PM):</strong> Converts Navigli &amp; Isola evening app users into high-margin spritz combos.</div>
-          <div><strong class="text-alabaster">Too Good To Go (€4.99):</strong> Recovers sunk salmon/avocado waste across all 6 stores at €0 ad cost.</div>
-        </div>
+      <div class="p-4 rounded-2xl surface-subtle text-xs text-stoneMuted space-y-2">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-champagne">Proven Market Schemes Live on This Site</p>
+        <p><strong class="text-alabaster">1. Domino&#39;s / Chipotle Arbitrage:</strong> €12.90 Direct Pickup saves €2+ vs €14.90 apps (+€38.2K/yr).</p>
+        <p><strong class="text-alabaster">2. Poke House / Sweetgreen Add-Ons:</strong> Closes 20% of OLS €2.00 counter extras gap (+€32.6K/yr at €0 CapEx).</p>
+        <p><strong class="text-alabaster">3. Italy 2026 €10 Buoni Pasto + Satispay &amp; Too Good To Go:</strong> +€35.5K/yr combined at €0 CapEx.</p>
       </div>
     </div>
   </div>
 
-  <!-- Application Logic -->
   <script>
     (function () {
-      // --- Data ---
-      const STORES = [
-        {
-          id: 'navigli',
-          name: 'Navigli',
-          segment: 'Locals • Canal District',
-          pickup: 'Ready in 7 mins',
-          vibe: 'Ripa di Porta Ticinese • Evening aperitivo & zero-commission local pickup.',
-          offerTitle: 'Save €2.00 Direct + Aperi-Poke Spritz Combo (6–9 PM)',
-          offerDesc: 'Skip the €14.90 app markup. Order direct at €12.90 or grab our €11.50 Aperi-Poke & Spritz at the counter.',
-          isStudent: false
-        },
-        {
-          id: 'isola',
-          name: 'Isola',
-          segment: 'Locals • Design Quarter',
-          pickup: 'Ready in 6 mins',
-          vibe: 'Via Thaon di Revel • Open all August with flexed summer hours.',
-          offerTitle: 'Instant €2.00 Direct Savings + Evening Aperi-Poke',
-          offerDesc: 'Direct Click & Collect stays €12.90 all day — plus 6–9 PM mini-poke & craft drink pairings.',
-          isStudent: false
-        },
-        {
-          id: 'duomo',
-          name: 'Duomo',
-          segment: 'Tourists • City Center',
-          pickup: 'Ready in 5 mins',
-          vibe: 'Via Torino • Express Milanese counter steps from Piazza del Duomo.',
-          offerTitle: '€14.90 Pausa Pranzo Combo • 1-Tap Satispay & Buoni Pasto',
-          offerDesc: 'Use Italy’s €10 tax-free digital meal voucher and pay only €4.90 out of pocket.',
-          isStudent: false
-        },
-        {
-          id: 'porta-nuova',
-          name: 'Porta Nuova',
-          segment: 'Office Hub • Gae Aulenti',
-          pickup: 'Ready in 6 mins',
-          vibe: 'Piazza Gae Aulenti • Built for fast 12:30 corporate lunch breaks.',
-          offerTitle: '€14.90 Pausa Pranzo • Pay €4.90 w/ €10 Buoni Pasto',
-          offerDesc: '1-tap Satispay & Edenred digital vouchers accepted. Order at 12:15, grab at 12:30 with zero queue.',
-          isStudent: false
-        },
-        {
-          id: 'citta-studi',
-          name: 'Città Studi',
-          segment: 'Students • Politecnico',
-          pickup: 'Ready in 5 mins',
-          vibe: 'Via Celoria • Campus skip-the-line QR counter between lectures.',
-          offerTitle: '€9.90 Student Bowl • €10.90 Meal Combo • Salta la Fila',
-          offerDesc: 'Verify student ID for €9.90 bowls, €10.90 bowl+drink combos, and 9th Bowl Free loyalty.',
-          isStudent: true
-        },
-        {
-          id: 'bicocca',
-          name: 'Bicocca',
-          segment: 'Students • University Hub',
-          pickup: 'Ready in 5 mins',
-          vibe: 'Viale dell’Innovazione • Fast campus pickup & digital loyalty.',
-          offerTitle: '€9.90 Student Bowl • €10.90 Meal Combo • Salta la Fila',
-          offerDesc: 'Zero price-war gimmicks — fresh €9.90 bowls + Buy 8, Get 9th Free digital stamp card.',
-          isStudent: true
+      // --- Light / Dark Theme Toggle ---
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(mode) {
+        htmlEl.setAttribute('data-theme', mode);
+        if (mode === 'light') {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Dark';
+        } else {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Light';
         }
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      const STORES = [
+        { id: 'navigli', name: 'Navigli', segment: 'Locals • Canal District', pickup: 'Ready in 7 mins', vibe: 'Ripa di Porta Ticinese • Evening aperitivo & zero-commission local pickup.', offerTitle: 'Save €2.00 Direct + Aperi-Poke Spritz Combo (6–9 PM)', offerDesc: 'Skip the €14.90 app markup. Order direct at €12.90 or grab our €11.50 Aperi-Poke & Spritz.', isStudent: false },
+        { id: 'isola', name: 'Isola', segment: 'Locals • Design Quarter', pickup: 'Ready in 6 mins', vibe: 'Via Thaon di Revel • Open all August with flexed summer hours.', offerTitle: 'Instant €2.00 Direct Savings + Evening Aperi-Poke', offerDesc: 'Direct Click & Collect stays €12.90 all day — plus 6–9 PM mini-poke pairings.', isStudent: false },
+        { id: 'duomo', name: 'Duomo', segment: 'Tourists • City Center', pickup: 'Ready in 5 mins', vibe: 'Via Torino • Express Milanese counter steps from Piazza del Duomo.', offerTitle: '€14.90 Pausa Pranzo Combo • 1-Tap Satispay & Buoni Pasto', offerDesc: 'Use Italy’s €10 tax-free digital meal voucher and pay only €4.90 out of pocket.', isStudent: false },
+        { id: 'porta-nuova', name: 'Porta Nuova', segment: 'Office Hub • Gae Aulenti', pickup: 'Ready in 6 mins', vibe: 'Piazza Gae Aulenti • Built for fast 12:30 corporate lunch breaks.', offerTitle: '€14.90 Pausa Pranzo • Pay €4.90 w/ €10 Buoni Pasto', offerDesc: '1-tap Satispay & Edenred digital vouchers accepted. Order at 12:15, grab at 12:30.', isStudent: false },
+        { id: 'citta-studi', name: 'Città Studi', segment: 'Students • Politecnico', pickup: 'Ready in 5 mins', vibe: 'Via Celoria • Campus skip-the-line QR counter between lectures.', offerTitle: '€9.90 Student Bowl • €10.90 Meal Combo • Salta la Fila', offerDesc: 'Verify student ID for €9.90 bowls, €10.90 combos, and 9th Bowl Free loyalty.', isStudent: true },
+        { id: 'bicocca', name: 'Bicocca', segment: 'Students • University Hub', pickup: 'Ready in 5 mins', vibe: 'Viale dell’Innovazione • Fast campus pickup & digital loyalty.', offerTitle: '€9.90 Student Bowl • €10.90 Meal Combo • Salta la Fila', offerDesc: 'Fresh €9.90 bowls + Buy 8, Get 9th Free digital stamp card.', isStudent: true }
       ];
 
       const MENU_ITEMS = [
-        {
-          id: 'navigli-salmon',
-          name: 'Il Navigli Salmon',
-          category: 'signature',
-          tag: 'Milan Bestseller',
-          price: 12.90,
-          appPrice: 14.90,
-          kcal: '540 kcal • 34g protein',
-          ingredients: 'Sushi rice, Norwegian salmon, Hass avocado, edamame, Sicilian lemon-soy glaze, toasted almonds.',
-          img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'isola-truffle',
-          name: 'Isola Truffle Tuna',
-          category: 'signature',
-          tag: 'Italian Fusion',
-          price: 12.90,
-          appPrice: 14.90,
-          kcal: '510 kcal • 38g protein',
-          ingredients: 'Black Venere rice, yellowfin tuna, Pugliese stracciatella, white truffle ponzu, crispy shallots.',
-          img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'duomo-crudo',
-          name: 'Duomo Crudo Tartare',
-          category: 'signature',
-          tag: 'Chef Signature',
-          price: 12.90,
-          appPrice: 14.90,
-          kcal: '490 kcal • 36g protein',
-          ingredients: 'Jasmine rice, salmon & tuna tartare, Pistacchio di Bronte, mango, yuzu-olive oil emulsion.',
-          img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'porta-nuova-exec',
-          name: 'Porta Nuova Executive',
-          category: 'pranzo',
-          tag: 'Pausa Pranzo Combo',
-          price: 14.90,
-          appPrice: 17.90,
-          kcal: '610 kcal • Bowl + Drink',
-          ingredients: 'Regular Salmon or Chicken Bowl + sparkling San Pellegrino. Pay €4.90 with €10 Buoni Pasto.',
-          img: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'campus-bowl',
-          name: 'Campus €9.90 Bowl',
-          category: 'student',
-          tag: 'Città Studi & Bicocca',
-          price: 9.90,
-          appPrice: 12.90,
-          kcal: '520 kcal • Student ID',
-          ingredients: 'Sushi rice, crispy chicken or organic tofu, avocado, edamame, sesame-ginger dressing. (+€1 drink)',
-          img: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'aperipoke',
-          name: 'Aperi-Poke & Spritz',
-          category: 'aperipoke',
-          tag: '6–9 PM Navigli & Isola',
-          price: 11.50,
-          appPrice: 14.50,
-          kcal: '420 kcal • Mini + Spritz',
-          ingredients: 'Mini salmon-burrata poke bowl paired with a chilled Aperol Spritz or artisan Sicilian kombucha.',
-          img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80'
-        },
-        {
-          id: 'tgtg-bag',
-          name: 'Too Good To Go Freshness Bag',
-          category: 'student',
-          tag: 'Zero-Waste • Closing 30m',
-          price: 4.99,
-          appPrice: 12.90,
-          kcal: 'Surprise Fresh Bowl',
-          ingredients: 'End-of-day fresh salmon, avocado & rice prep rescued from waste. Limited daily bags across Milan.',
-          img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80'
-        }
+        { id: 'navigli-salmon', name: 'Il Navigli Salmon', category: 'signature', tag: 'Milan Bestseller', price: 12.90, appPrice: 14.90, kcal: '540 kcal • 34g protein', ingredients: 'Sushi rice, Norwegian salmon, Hass avocado, edamame, Sicilian lemon-soy glaze.', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80' },
+        { id: 'isola-truffle', name: 'Isola Truffle Tuna', category: 'signature', tag: 'Italian Fusion', price: 12.90, appPrice: 14.90, kcal: '510 kcal • 38g protein', ingredients: 'Black Venere rice, yellowfin tuna, Pugliese stracciatella, white truffle ponzu.', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80' },
+        { id: 'duomo-crudo', name: 'Duomo Crudo Tartare', category: 'signature', tag: 'Chef Signature', price: 12.90, appPrice: 14.90, kcal: '490 kcal • 36g protein', ingredients: 'Jasmine rice, salmon & tuna tartare, Pistacchio di Bronte, mango, yuzu-olive oil.', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80' },
+        { id: 'porta-nuova-exec', name: 'Porta Nuova Executive', category: 'pranzo', tag: 'Pausa Pranzo Combo', price: 14.90, appPrice: 17.90, kcal: '610 kcal • Bowl + Drink', ingredients: 'Regular Salmon or Chicken Bowl + San Pellegrino. Pay €4.90 with €10 Buoni Pasto.', img: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80' },
+        { id: 'campus-bowl', name: 'Campus €9.90 Bowl', category: 'student', tag: 'Città Studi & Bicocca', price: 9.90, appPrice: 12.90, kcal: '520 kcal • Student ID', ingredients: 'Sushi rice, crispy chicken or organic tofu, avocado, edamame, sesame-ginger.', img: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=800&q=80' },
+        { id: 'aperipoke', name: 'Aperi-Poke & Spritz', category: 'aperipoke', tag: '6–9 PM Navigli & Isola', price: 11.50, appPrice: 14.50, kcal: '420 kcal • Mini + Spritz', ingredients: 'Mini salmon-burrata poke bowl paired with a chilled Aperol Spritz or kombucha.', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80' },
+        { id: 'tgtg-bag', name: 'Too Good To Go Bag', category: 'student', tag: 'Zero-Waste • Closing 30m', price: 4.99, appPrice: 12.90, kcal: 'Surprise Fresh Bowl', ingredients: 'End-of-day fresh salmon, avocado & rice prep rescued from waste across Milan.', img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80' }
       ];
 
       const BUILDER_DATA = {
         bases: ['Sushi Rice', 'Black Venere Rice', 'Quinoa & Greens'],
-        proteins: [
-          { name: 'Norwegian Salmon', delta: 0 },
-          { name: 'Yellowfin Tuna', delta: 0.5 },
-          { name: 'Crispy Chicken', delta: 0 },
-          { name: 'Organic Tofu', delta: -1.0 }
-        ],
+        proteins: [{ name: 'Norwegian Salmon', delta: 0 }, { name: 'Yellowfin Tuna', delta: 0.5 }, { name: 'Crispy Chicken', delta: 0 }, { name: 'Organic Tofu', delta: -1.0 }],
         toppings: ['Burrata', 'Pistacchio di Bronte', 'Avocado', 'Edamame', 'Mango'],
         sauces: ['Sicilian Lemon Soy', 'Truffle Ponzu', 'Spicy Mayo'],
-        drinks: [
-          { name: 'No Drink', delta: 0 },
-          { name: 'San Pellegrino (+€2)', delta: 2.0 },
-          { name: 'Craft Spritz (+€3.50)', delta: 3.5 }
-        ]
+        drinks: [{ name: 'No Drink', delta: 0 }, { name: 'San Pellegrino (+€2)', delta: 2.0 }, { name: 'Craft Spritz (+€3.50)', delta: 3.5 }]
       };
 
-      // --- State ---
-      let activeStore = STORES[0];
-      let activeFilter = 'all';
-      let cart = [];
-      let pickupTime = 'ASAP — 8 mins';
-      let stamps = 6;
-      let countdownInterval = null;
+      let activeStore = STORES[0], activeFilter = 'all', cart = [], pickupTime = 'ASAP — 8 mins', stamps = 6, countdownInterval = null;
+      let customBowl = { base: 'Sushi Rice', protein: BUILDER_DATA.proteins[0], toppings: ['Burrata', 'Avocado'], sauce: 'Sicilian Lemon Soy', drink: BUILDER_DATA.drinks[0] };
 
-      let customBowl = {
-        base: 'Sushi Rice',
-        protein: BUILDER_DATA.proteins[0],
-        toppings: ['Burrata', 'Avocado'],
-        sauce: 'Sicilian Lemon Soy',
-        drink: BUILDER_DATA.drinks[0]
-      };
-
-      // --- Store Switcher ---
       function renderStores() {
-        const container = document.getElementById('storePills');
-        container.innerHTML = STORES.map(s => `
-          <button type="button" data-store="${s.id}" data-cursor="SELECT"
-            class="px-4 py-2.5 rounded-full text-xs font-semibold transition-all ${
-              s.id === activeStore.id
-                ? 'bg-alabaster text-obsidian shadow-lg'
-                : 'border border-white/15 bg-white/[0.03] text-stoneMuted hover:text-alabaster hover:border-champagne/50'
-            }">
-            ${s.name}
-          </button>
-        `).join('');
-
-        container.querySelectorAll('button').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeStore = STORES.find(s => s.id === btn.dataset.store) || STORES[0];
-            renderStores();
-            updateStoreBanner();
-          });
-        });
+        const c = document.getElementById('storePills');
+        c.innerHTML = STORES.map(s => `<button type="button" data-store="${s.id}" class="px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${s.id === activeStore.id ? 'bg-salmon text-white' : 'surface-subtle text-stoneMuted hover:text-alabaster'}">${s.name}</button>`).join('');
+        c.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeStore = STORES.find(s => s.id === b.dataset.store); renderStores(); updateStoreBanner(); }));
       }
 
       function updateStoreBanner() {
@@ -938,281 +642,145 @@
         document.getElementById('storeOfferDesc').textContent = activeStore.offerDesc;
         document.getElementById('loyaltyStoreLabel').textContent = activeStore.name;
         document.getElementById('cartStoreName').textContent = activeStore.name;
-
-        // Auto-sync student toggle if student store selected
-        const studentToggle = document.getElementById('toggleStudent');
-        if (studentToggle) {
-          studentToggle.checked = activeStore.isStudent;
-          renderCart();
-        }
+        document.getElementById('toggleStudent').checked = activeStore.isStudent;
+        renderCart();
       }
 
-      // --- Menu Rendering ---
       function renderMenu() {
         const grid = document.getElementById('menuGrid');
-        const filtered = activeFilter === 'all'
-          ? MENU_ITEMS
-          : MENU_ITEMS.filter(item => item.category === activeFilter);
-
-        grid.innerHTML = filtered.map(item => `
-          <article class="dish-card rounded-3xl overflow-hidden bg-charcoal border border-white/10 flex flex-col justify-between">
+        const list = activeFilter === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeFilter);
+        grid.innerHTML = list.map(item => `
+          <article class="dish-card rounded-3xl overflow-hidden flex flex-col justify-between">
             <div>
               <div class="aspect-[16/10] relative overflow-hidden bg-gradient-to-br from-[#1f242d] to-[#121419]">
                 <img src="${item.img}" alt="${item.name}" class="dish-img w-full h-full object-cover" onerror="this.style.display='none';" />
-                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full liquid-pill text-[10px] font-mono uppercase tracking-wider text-champagne">${item.tag}</span>
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full liquid-glass text-[10px] font-mono uppercase text-champagne">${item.tag}</span>
               </div>
-              <div class="p-5 pb-3">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <h3 class="font-serif text-2xl font-semibold text-alabaster">${item.name}</h3>
-                </div>
-                <p class="font-mono text-[11px] text-stoneMuted mb-2">${item.kcal}</p>
-                <div class="ingredient-drawer">
-                  <p class="text-xs text-stoneMuted leading-relaxed pt-1 border-t border-white/10">${item.ingredients}</p>
-                </div>
+              <div class="p-4 pb-2">
+                <h3 class="font-serif text-2xl font-semibold text-alabaster">${item.name}</h3>
+                <p class="font-mono text-[11px] text-stoneMuted mb-1.5">${item.kcal}</p>
+                <p class="text-xs text-stoneMuted leading-relaxed">${item.ingredients}</p>
               </div>
             </div>
-
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <div class="px-4 pb-4 pt-3 flex items-center justify-between">
               <div>
-                <span class="font-mono text-xl font-bold text-alabaster">€${item.price.toFixed(2)}</span>
-                <span class="font-mono text-xs text-stoneMuted line-through ml-1.5">€${item.appPrice.toFixed(2)}</span>
+                <span class="font-mono text-lg font-bold text-alabaster">€${item.price.toFixed(2)}</span>
+                <span class="font-mono text-xs text-stoneMuted line-through ml-1">€${item.appPrice.toFixed(2)}</span>
               </div>
-              <button type="button" data-add="${item.id}" data-cursor="ADD +"
-                class="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-salmon text-alabaster text-xs font-bold transition-all">
-                + Add
-              </button>
+              <button type="button" data-add="${item.id}" class="px-4 py-1.5 rounded-full bg-salmon text-white hover:opacity-90 text-xs font-bold">+ Add</button>
             </div>
           </article>
         `).join('');
-
-        grid.querySelectorAll('[data-add]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const item = MENU_ITEMS.find(i => i.id === btn.dataset.add);
-            if (item) {
-              addToCart({ id: item.id, name: item.name, price: item.price, appPrice: item.appPrice, isRegular: item.price === 12.90 });
-              btn.textContent = 'Added ✓';
-              btn.classList.add('bg-sage');
-              setTimeout(() => {
-                btn.textContent = '+ Add';
-                btn.classList.remove('bg-sage');
-              }, 900);
-            }
-          });
-        });
+        grid.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => {
+          const item = MENU_ITEMS.find(i => i.id === btn.dataset.add);
+          if (item) {
+            addToCart({ id: item.id, name: item.name, price: item.price, appPrice: item.appPrice, isRegular: item.price === 12.90 });
+            btn.textContent = 'Added ✓';
+            setTimeout(() => { btn.textContent = '+ Add'; }, 800);
+          }
+        }));
       }
 
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          document.querySelectorAll('.filter-btn').forEach(b => {
-            b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15 text-stoneMuted hover:text-alabaster transition-all';
-          });
-          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-alabaster text-obsidian transition-all';
-          renderMenu();
-        });
-      });
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => { b.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold surface-subtle text-stoneMuted hover:text-alabaster'; });
+        btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-salmon text-white';
+        renderMenu();
+      }));
 
-      // --- Build Your Bowl Studio ---
       function renderBuilder() {
-        const pillClass = (active) => active
-          ? 'px-3.5 py-2 rounded-full text-xs font-semibold bg-champagne text-obsidian transition-all'
-          : 'px-3.5 py-2 rounded-full text-xs font-medium border border-white/15 text-stoneMuted hover:text-alabaster transition-all';
+        const cls = (a) => a ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-champagne text-white' : 'px-3 py-1.5 rounded-full text-xs font-medium surface-subtle text-stoneMuted hover:text-alabaster';
+        document.getElementById('builderBase').innerHTML = BUILDER_DATA.bases.map(b => `<button type="button" class="${cls(customBowl.base === b)}" data-base="${b}">${b}</button>`).join('');
+        document.getElementById('builderProtein').innerHTML = BUILDER_DATA.proteins.map(p => `<button type="button" class="${cls(customBowl.protein.name === p.name)}" data-protein="${p.name}">${p.name}${p.delta ? ` (${p.delta > 0 ? '+' : ''}€${p.delta.toFixed(2)})` : ''}</button>`).join('');
+        document.getElementById('builderToppings').innerHTML = BUILDER_DATA.toppings.map(t => `<button type="button" class="${cls(customBowl.toppings.includes(t))}" data-topping="${t}">${t}</button>`).join('');
+        document.getElementById('builderSauce').innerHTML = BUILDER_DATA.sauces.map(s => `<button type="button" class="${cls(customBowl.sauce === s)}" data-sauce="${s}">${s}</button>`).join('');
+        document.getElementById('builderDrink').innerHTML = BUILDER_DATA.drinks.map(d => `<button type="button" class="${cls(customBowl.drink.name === d.name)}" data-drink="${d.name}">${d.name}</button>`).join('');
 
-        document.getElementById('builderBase').innerHTML = BUILDER_DATA.bases.map(b =>
-          `<button type="button" class="${pillClass(customBowl.base === b)}" data-base="${b}">${b}</button>`
-        ).join('');
+        document.querySelectorAll('[data-base]').forEach(e => e.addEventListener('click', () => { customBowl.base = e.dataset.base; renderBuilder(); }));
+        document.querySelectorAll('[data-protein]').forEach(e => e.addEventListener('click', () => { customBowl.protein = BUILDER_DATA.proteins.find(p => p.name === e.dataset.protein); renderBuilder(); }));
+        document.querySelectorAll('[data-topping]').forEach(e => e.addEventListener('click', () => { const t = e.dataset.topping; customBowl.toppings = customBowl.toppings.includes(t) ? customBowl.toppings.filter(x => x !== t) : [...customBowl.toppings, t]; renderBuilder(); }));
+        document.querySelectorAll('[data-sauce]').forEach(e => e.addEventListener('click', () => { customBowl.sauce = e.dataset.sauce; renderBuilder(); }));
+        document.querySelectorAll('[data-drink]').forEach(e => e.addEventListener('click', () => { customBowl.drink = BUILDER_DATA.drinks.find(d => d.name === e.dataset.drink); renderBuilder(); }));
 
-        document.getElementById('builderProtein').innerHTML = BUILDER_DATA.proteins.map(p =>
-          `<button type="button" class="${pillClass(customBowl.protein.name === p.name)}" data-protein="${p.name}">${p.name}${p.delta ? ` (${p.delta > 0 ? '+' : ''}€${p.delta.toFixed(2)})` : ''}</button>`
-        ).join('');
-
-        document.getElementById('builderToppings').innerHTML = BUILDER_DATA.toppings.map(t =>
-          `<button type="button" class="${pillClass(customBowl.toppings.includes(t))}" data-topping="${t}">${t}</button>`
-        ).join('');
-
-        document.getElementById('builderSauce').innerHTML = BUILDER_DATA.sauces.map(s =>
-          `<button type="button" class="${pillClass(customBowl.sauce === s)}" data-sauce="${s}">${s}</button>`
-        ).join('');
-
-        document.getElementById('builderDrink').innerHTML = BUILDER_DATA.drinks.map(d =>
-          `<button type="button" class="${pillClass(customBowl.drink.name === d.name)}" data-drink="${d.name}">${d.name}</button>`
-        ).join('');
-
-        // Bindings
-        document.querySelectorAll('[data-base]').forEach(el => el.addEventListener('click', () => { customBowl.base = el.dataset.base; renderBuilder(); }));
-        document.querySelectorAll('[data-protein]').forEach(el => el.addEventListener('click', () => { customBowl.protein = BUILDER_DATA.proteins.find(p => p.name === el.dataset.protein); renderBuilder(); }));
-        document.querySelectorAll('[data-topping]').forEach(el => el.addEventListener('click', () => {
-          const t = el.dataset.topping;
-          if (customBowl.toppings.includes(t)) {
-            customBowl.toppings = customBowl.toppings.filter(x => x !== t);
-          } else {
-            customBowl.toppings.push(t);
-          }
-          renderBuilder();
-        }));
-        document.querySelectorAll('[data-sauce]').forEach(el => el.addEventListener('click', () => { customBowl.sauce = el.dataset.sauce; renderBuilder(); }));
-        document.querySelectorAll('[data-drink]').forEach(el => el.addEventListener('click', () => { customBowl.drink = BUILDER_DATA.drinks.find(d => d.name === el.dataset.drink); renderBuilder(); }));
-
-        const extraToppingsCost = Math.max(0, customBowl.toppings.length - 3) * 1.50;
-        const price = 12.90 + customBowl.protein.delta + extraToppingsCost + customBowl.drink.delta;
-        const appPrice = price + 2.00;
-
-        document.getElementById('customSummary').textContent =
-          `${customBowl.base} • ${customBowl.protein.name} • ${customBowl.toppings.length ? customBowl.toppings.join(', ') : 'No toppings'} • ${customBowl.sauce}${customBowl.drink.delta ? ' • ' + customBowl.drink.name : ''}`;
+        const extra = Math.max(0, customBowl.toppings.length - 3) * 1.50;
+        const price = 12.90 + customBowl.protein.delta + extra + customBowl.drink.delta;
+        document.getElementById('customSummary').textContent = `${customBowl.base} • ${customBowl.protein.name} • ${customBowl.toppings.join(', ') || 'No toppings'} • ${customBowl.sauce}`;
         document.getElementById('customPrice').textContent = `€${price.toFixed(2)}`;
-        document.getElementById('customAppPrice').textContent = `€${appPrice.toFixed(2)} on apps`;
+        document.getElementById('customAppPrice').textContent = `€${(price + 2).toFixed(2)} on apps`;
       }
 
       document.getElementById('addCustomBowlBtn').addEventListener('click', () => {
-        const extraToppingsCost = Math.max(0, customBowl.toppings.length - 3) * 1.50;
-        const price = 12.90 + customBowl.protein.delta + extraToppingsCost + customBowl.drink.delta;
-        addToCart({
-          id: 'custom-' + Date.now(),
-          name: `Custom ${customBowl.protein.name} Bowl`,
-          price,
-          appPrice: price + 2.00,
-          isRegular: true
-        });
+        const extra = Math.max(0, customBowl.toppings.length - 3) * 1.50;
+        const price = 12.90 + customBowl.protein.delta + extra + customBowl.drink.delta;
+        addToCart({ id: 'custom-' + Date.now(), name: `Custom ${customBowl.protein.name} Bowl`, price, appPrice: price + 2, isRegular: true });
         openCart();
       });
 
-      // --- Loyalty Card ---
       function renderLoyalty() {
-        const grid = document.getElementById('stampGrid');
-        grid.innerHTML = Array.from({ length: 9 }, (_, i) => {
-          const num = i + 1;
-          const isFreeSlot = num === 9;
-          const isFilled = num <= stamps;
-          let cls = 'border-white/15 bg-white/[0.03] text-stoneMuted';
-          if (isFreeSlot && stamps >= 9) cls = 'free-unlocked';
-          else if (isFilled) cls = 'filled';
-
-          return `<div class="stamp-slot aspect-square rounded-full border flex items-center justify-center font-mono text-xs font-bold ${cls}">${isFreeSlot ? 'FREE' : num}</div>`;
+        document.getElementById('stampGrid').innerHTML = Array.from({ length: 9 }, (_, i) => {
+          const n = i + 1;
+          const cls = (n === 9 && stamps >= 9) ? 'free-unlocked' : (n <= stamps ? 'filled' : 'surface-subtle text-stoneMuted');
+          return `<div class="stamp-slot aspect-square rounded-full border flex items-center justify-center font-mono text-xs font-bold ${cls}">${n === 9 ? 'FREE' : n}</div>`;
         }).join('');
-
         document.getElementById('stampCounterText').textContent = `${stamps} / 9`;
-        const banner = document.getElementById('loyaltyBanner');
-        if (stamps >= 9) {
-          banner.className = 'p-3.5 rounded-xl bg-sage/20 border border-sage/50 text-xs text-alabaster flex items-center justify-between gap-3';
-          banner.innerHTML = `<span><strong>Unlocked!</strong> Your next regular bowl is <strong>€0.00 FREE</strong> at any Milan store.</span><span class="font-mono text-sage font-bold shrink-0">REWARD READY</span>`;
-        } else {
-          const left = 9 - stamps;
-          banner.className = 'p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-stoneMuted flex items-center justify-between gap-3';
-          banner.innerHTML = `<span>${left} more direct visit${left > 1 ? 's' : ''} to unlock your <strong class="text-alabaster">€0 Free 9th Bowl</strong>.</span><span class="font-mono text-champagne shrink-0">11% Value</span>`;
-        }
+        const b = document.getElementById('loyaltyBanner');
+        b.innerHTML = stamps >= 9
+          ? `<span><strong>Unlocked!</strong> Your next regular bowl is <strong>€0.00 FREE</strong>.</span><span class="font-mono text-sage font-bold shrink-0">READY</span>`
+          : `<span>${9 - stamps} more visit${9 - stamps > 1 ? 's' : ''} to unlock your <strong class="text-alabaster">€0 Free 9th Bowl</strong>.</span><span class="font-mono text-champagne shrink-0">11% Value</span>`;
       }
 
-      document.getElementById('simulateStampBtn').addEventListener('click', () => {
-        stamps = stamps >= 9 ? 1 : stamps + 1;
-        renderLoyalty();
-      });
-      document.getElementById('resetStampBtn').addEventListener('click', () => {
-        stamps = 0;
-        renderLoyalty();
-      });
+      document.getElementById('simulateStampBtn').addEventListener('click', () => { stamps = stamps >= 9 ? 1 : stamps + 1; renderLoyalty(); });
+      document.getElementById('resetStampBtn').addEventListener('click', () => { stamps = 0; renderLoyalty(); });
 
-      // --- Cart & Checkout ---
       function addToCart(item) {
-        const existing = cart.find(c => c.id === item.id);
-        if (existing) existing.qty += 1;
-        else cart.push({ ...item, qty: 1 });
+        const ex = cart.find(c => c.id === item.id);
+        if (ex) ex.qty += 1; else cart.push({ ...item, qty: 1 });
         renderCart();
       }
 
       function renderCart() {
-        const studentActive = document.getElementById('toggleStudent').checked;
-        const buoniActive = document.getElementById('toggleBuoni').checked;
-
-        let totalQty = 0;
-        let subtotal = 0;
-        let appEquivalent = 0;
-
-        cart.forEach(item => {
-          const unitPrice = (studentActive && item.isRegular && item.price >= 12.90) ? 9.90 : item.price;
-          totalQty += item.qty;
-          subtotal += unitPrice * item.qty;
-          appEquivalent += (item.appPrice * 1.15) * item.qty; // €14.90+ plus 15% app service/delivery fee
+        const stu = document.getElementById('toggleStudent').checked;
+        const buoni = document.getElementById('toggleBuoni').checked;
+        let qty = 0, sub = 0, appEq = 0;
+        cart.forEach(i => {
+          const u = (stu && i.isRegular && i.price >= 12.90) ? 9.90 : i.price;
+          qty += i.qty; sub += u * i.qty; appEq += (i.appPrice * 1.15) * i.qty;
         });
+        const disc = buoni ? Math.min(10, sub) : 0;
+        const cash = Math.max(0, sub - disc);
+        const sav = Math.max(0, appEq - sub);
 
-        const buoniDiscount = buoniActive ? Math.min(10.00, subtotal) : 0;
-        const finalCash = Math.max(0, subtotal - buoniDiscount);
-        const totalSavings = Math.max(0, appEquivalent - subtotal);
+        document.getElementById('navCartCount').textContent = qty;
+        document.getElementById('navCartTotal').textContent = `€${cash.toFixed(2)}`;
+        const fp = document.getElementById('floatingBagPill');
+        if (qty > 0) { fp.classList.remove('hidden'); fp.classList.add('flex'); document.getElementById('floatCount').textContent = qty; document.getElementById('floatSavings').textContent = `Save €${sav.toFixed(2)}`; }
+        else { fp.classList.add('hidden'); fp.classList.remove('flex'); }
 
-        // Navbar & Floating Pill
-        document.getElementById('navCartCount').textContent = totalQty;
-        document.getElementById('navCartTotal').textContent = `€${finalCash.toFixed(2)}`;
-
-        const floatPill = document.getElementById('floatingBagPill');
-        if (totalQty > 0) {
-          floatPill.classList.remove('hidden');
-          floatPill.classList.add('flex');
-          document.getElementById('floatCount').textContent = totalQty;
-          document.getElementById('floatSavings').textContent = `Save €${totalSavings.toFixed(2)}`;
-        } else {
-          floatPill.classList.add('hidden');
-          floatPill.classList.remove('flex');
-        }
-
-        // Cart Items List
         const list = document.getElementById('cartItemsList');
-        if (cart.length === 0) {
-          list.innerHTML = `<p class="text-xs text-stoneMuted py-8 text-center">Your bag is empty. Add a Milan bowl to test live direct savings.</p>`;
+        if (!cart.length) {
+          list.innerHTML = `<p class="text-xs text-stoneMuted py-6 text-center">Your bag is empty. Add a Milan bowl to test live savings.</p>`;
           document.getElementById('cartSavingsBanner').classList.add('hidden');
           document.getElementById('placeOrderBtn').disabled = true;
         } else {
-          list.innerHTML = cart.map((item, idx) => {
-            const unitPrice = (studentActive && item.isRegular && item.price >= 12.90) ? 9.90 : item.price;
-            return `
-              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian/70 border border-white/10">
-                <div>
-                  <p class="text-xs font-semibold text-alabaster">${item.name}</p>
-                  <p class="font-mono text-[11px] text-champagne">€${unitPrice.toFixed(2)} each</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-dec="${idx}" class="w-6 h-6 rounded-full border border-white/15 text-xs text-alabaster">-</button>
-                  <span class="font-mono text-xs w-4 text-center">${item.qty}</span>
-                  <button type="button" data-inc="${idx}" class="w-6 h-6 rounded-full border border-white/15 text-xs text-alabaster">+</button>
-                </div>
-              </div>
-            `;
+          list.innerHTML = cart.map((i, idx) => {
+            const u = (stu && i.isRegular && i.price >= 12.90) ? 9.90 : i.price;
+            return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl surface-subtle"><div><p class="text-xs font-semibold text-alabaster">${i.name}</p><p class="font-mono text-[11px] text-champagne">€${u.toFixed(2)}</p></div><div class="flex items-center gap-2"><button type="button" data-dec="${idx}" class="w-6 h-6 rounded-full surface-subtle text-xs">-</button><span class="font-mono text-xs">${i.qty}</span><button type="button" data-inc="${idx}" class="w-6 h-6 rounded-full surface-subtle text-xs">+</button></div></div>`;
           }).join('');
-
           list.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { cart[b.dataset.inc].qty += 1; renderCart(); }));
-          list.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
-            const i = Number(b.dataset.dec);
-            if (cart[i].qty > 1) cart[i].qty -= 1;
-            else cart.splice(i, 1);
-            renderCart();
-          }));
-
+          list.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const idx = Number(b.dataset.dec); if (cart[idx].qty > 1) cart[idx].qty -= 1; else cart.splice(idx, 1); renderCart(); }));
           document.getElementById('cartSavingsBanner').classList.remove('hidden');
-          document.getElementById('cartSavingsAmount').textContent = `€${totalSavings.toFixed(2)}`;
+          document.getElementById('cartSavingsAmount').textContent = `€${sav.toFixed(2)}`;
           document.getElementById('placeOrderBtn').disabled = false;
         }
-
-        document.getElementById('cartSubtotal').textContent = `€${subtotal.toFixed(2)}`;
-        const buoniRow = document.getElementById('buoniRow');
-        if (buoniDiscount > 0) {
-          buoniRow.classList.remove('hidden');
-          buoniRow.classList.add('flex');
-          document.getElementById('buoniCovered').textContent = `-€${buoniDiscount.toFixed(2)}`;
-        } else {
-          buoniRow.classList.add('hidden');
-          buoniRow.classList.remove('flex');
-        }
-        document.getElementById('cartFinalTotal').textContent = `€${finalCash.toFixed(2)}`;
+        document.getElementById('cartSubtotal').textContent = `€${sub.toFixed(2)}`;
+        const br = document.getElementById('buoniRow');
+        if (disc > 0) { br.classList.remove('hidden'); br.classList.add('flex'); document.getElementById('buoniCovered').textContent = `-€${disc.toFixed(2)}`; }
+        else { br.classList.add('hidden'); br.classList.remove('flex'); }
+        document.getElementById('cartFinalTotal').textContent = `€${cash.toFixed(2)}`;
       }
 
-      function openCart() {
-        document.getElementById('cartOverlay').classList.remove('hidden');
-        document.getElementById('cartOverlay').classList.add('flex');
-        renderCart();
-      }
-      function closeCart() {
-        document.getElementById('cartOverlay').classList.add('hidden');
-        document.getElementById('cartOverlay').classList.remove('flex');
-      }
+      function openCart() { document.getElementById('cartOverlay').classList.remove('hidden'); document.getElementById('cartOverlay').classList.add('flex'); renderCart(); }
+      function closeCart() { document.getElementById('cartOverlay').classList.add('hidden'); document.getElementById('cartOverlay').classList.remove('flex'); }
 
       document.getElementById('openCartBtn').addEventListener('click', openCart);
       document.getElementById('floatingBagPill').addEventListener('click', openCart);
@@ -1220,124 +788,39 @@
       document.getElementById('toggleBuoni').addEventListener('change', renderCart);
       document.getElementById('toggleStudent').addEventListener('change', renderCart);
 
-      document.querySelectorAll('.time-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          pickupTime = btn.dataset.time;
-          document.querySelectorAll('.time-btn').forEach(b => {
-            b.className = 'time-btn py-2 px-2 rounded-xl text-[11px] font-semibold border border-white/15 text-stoneMuted';
-          });
-          btn.className = 'time-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-alabaster text-obsidian';
-        });
-      });
+      document.querySelectorAll('.time-btn').forEach(btn => btn.addEventListener('click', () => {
+        pickupTime = btn.dataset.time;
+        document.querySelectorAll('.time-btn').forEach(b => { b.className = 'time-btn py-2 px-2 rounded-xl text-[11px] font-semibold surface-subtle text-stoneMuted'; });
+        btn.className = 'time-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-salmon text-white';
+      }));
 
-      // Place Demo Order -> Receipt Modal + Countdown + Stamp
       document.getElementById('placeOrderBtn').addEventListener('click', () => {
         closeCart();
-        const code = '#MI-' + Math.floor(100 + Math.random() * 899);
-        document.getElementById('receiptCode').textContent = code;
+        document.getElementById('receiptCode').textContent = '#MI-' + Math.floor(100 + Math.random() * 899);
         document.getElementById('receiptStore').textContent = activeStore.name;
         document.getElementById('receiptTime').textContent = pickupTime;
-
-        const modal = document.getElementById('receiptModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-
-        // Add +1 loyalty stamp & clear cart
-        stamps = Math.min(9, stamps + 1);
-        renderLoyalty();
-        cart = [];
-        renderCart();
-
-        // Live Countdown Timer
+        const m = document.getElementById('receiptModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        stamps = Math.min(9, stamps + 1); renderLoyalty(); cart = []; renderCart();
         clearInterval(countdownInterval);
-        let seconds = 479;
-        const timerEl = document.getElementById('receiptTimer');
-        timerEl.textContent = '07:59';
+        let s = 479;
         countdownInterval = setInterval(() => {
-          seconds = Math.max(0, seconds - 1);
-          const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-          const s = String(seconds % 60).padStart(2, '0');
-          timerEl.textContent = `${m}:${s}`;
-          if (seconds === 0) clearInterval(countdownInterval);
+          s = Math.max(0, s - 1);
+          document.getElementById('receiptTimer').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+          if (s === 0) clearInterval(countdownInterval);
         }, 1000);
       });
 
       document.getElementById('closeReceiptBtn').addEventListener('click', () => {
         clearInterval(countdownInterval);
-        const modal = document.getElementById('receiptModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const m = document.getElementById('receiptModal'); m.classList.add('hidden'); m.classList.remove('flex');
       });
 
-      // --- Jury Strategy Modal ---
-      const juryModal = document.getElementById('juryModal');
-      document.getElementById('openJuryBtn').addEventListener('click', () => {
-        juryModal.classList.remove('hidden');
-        juryModal.classList.add('flex');
-      });
-      document.getElementById('closeJuryBtn').addEventListener('click', () => {
-        juryModal.classList.add('hidden');
-        juryModal.classList.remove('flex');
-      });
+      const jm = document.getElementById('juryModal');
+      document.getElementById('openJuryBtn').addEventListener('click', () => { jm.classList.remove('hidden'); jm.classList.add('flex'); });
+      document.getElementById('closeJuryBtn').addEventListener('click', () => { jm.classList.add('hidden'); jm.classList.remove('flex'); });
 
-      // --- Custom Magnetic Cursor (Desktop Only) ---
-      const dot = document.getElementById('cursorDot');
-      const ring = document.getElementById('cursorRing');
-      const label = document.getElementById('cursorLabel');
-      let mx = 0, my = 0, rx = 0, ry = 0;
-
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        window.addEventListener('mousemove', (e) => {
-          mx = e.clientX;
-          my = e.clientY;
-          dot.style.left = mx + 'px';
-          dot.style.top = my + 'px';
-        });
-
-        function animateCursor() {
-          rx += (mx - rx) * 0.16;
-          ry += (my - ry) * 0.16;
-          ring.style.left = rx + 'px';
-          ring.style.top = ry + 'px';
-          requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
-
-        document.addEventListener('mouseover', (e) => {
-          const target = e.target.closest('[data-cursor]');
-          if (target) {
-            ring.classList.add('expanded');
-            label.textContent = target.dataset.cursor;
-          } else {
-            ring.classList.remove('expanded');
-            label.textContent = '';
-          }
-        });
-      }
-
-      // --- Safe GSAP + Lenis Initialization ---
-      window.addEventListener('load', () => {
-        try {
-          if (window.Lenis) {
-            const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-            requestAnimationFrame(raf);
-          }
-          if (window.gsap) {
-            gsap.from('.hero-reveal', { y: 24, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out', clearProps: 'all' });
-          }
-        } catch (err) {
-          // Safe fallback: content stays visible
-        }
-      });
-
-      // --- Init ---
-      renderStores();
-      updateStoreBanner();
-      renderMenu();
-      renderBuilder();
-      renderLoyalty();
-      renderCart();
+      renderStores(); updateStoreBanner(); renderMenu(); renderBuilder(); renderLoyalty(); renderCart();
     })();
   </script>
 </body>
